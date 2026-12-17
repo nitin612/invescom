@@ -7,7 +7,7 @@ export const PRICE = {
 }
 
 export const NAV_LINKS = [
-  { to: '/mentors', label: "Who You'll Work With" },
+  { to: '/mentors', label: "Who You'll Be Working With" },
   { to: '/model-portfolio', label: 'Learn By Doing' },
   { to: '/track-record', label: 'Track Record' },
   { to: '/membership', label: 'Offering' },
@@ -18,147 +18,126 @@ export const MENTORS = [
   {
     slug: 'mayank',
     name: 'Mayank',
-    initials: 'MK',
-    credential: 'Oxford MBA',
-    role: 'Co-founder · Research & Allocation',
-    bio: 'Mayank brings a global lens to Indian equities — combining the rigour of an Oxford MBA with years of hands-on experience researching businesses, building conviction and sizing positions.',
-    focus: ['Business quality & moats', 'Capital allocation', 'Position sizing'],
+    initials: 'M',
+    credential: 'MBA, University of Oxford',
+    role: 'Co-founder',
+    bio: 'Mayank combines the analytical training of an Oxford MBA with hands-on experience researching listed Indian businesses. His work focuses on business quality, capital allocation and position sizing.',
   },
   {
     slug: 'vinayak',
     name: 'Vinayak',
-    initials: 'VK',
+    initials: 'V',
     credential: 'IIM Indore',
-    role: 'Co-founder · Research & Markets',
-    bio: 'Vinayak, an IIM Indore alumnus, has spent years tracking Indian small and mid caps — digging into annual reports, management commentary and industry cycles to find opportunities early.',
-    focus: ['Small & mid-cap discovery', 'Earnings tracking', 'Industry cycles'],
+    role: 'Co-founder',
+    bio: 'Vinayak is an IIM Indore alumnus who has spent years following Indian small and mid-cap companies, with a focus on annual reports, management commentary and industry cycles.',
   },
 ]
 
 export const APPROACH_POINTS = [
   {
-    title: 'Independence is the goal',
-    text: 'Our aim is to make you an independent investor — someone who can research, decide and allocate without relying on tips.',
+    title: 'Independence is the objective',
+    text: 'Our aim is to make you an independent investor who can research, decide and allocate without relying on tips.',
   },
   {
-    title: 'Your contribution, one fund',
-    text: 'Your contribution to INVESCOM is placed in a fund dedicated to your batch.',
+    title: 'Contributions are placed in a fund',
+    text: 'Your contribution to INVESCOM is placed in a fund for your batch.',
   },
   {
-    title: 'Built in front of you',
-    text: 'At the start of your batch, the fund is used to build a portfolio right in front of you — from a blank sheet.',
+    title: 'The portfolio is built in front of you',
+    text: 'At the start of each batch, the fund is used to build a portfolio from scratch, with members following every step.',
   },
   {
-    title: 'Ideas, thesis, updates',
-    text: 'We share every idea, the full thesis, updates on developments and our expectations — openly.',
+    title: 'Ideas, thesis and updates are shared',
+    text: 'We share each idea, the investment thesis, updates on developments and our expectations.',
   },
   {
-    title: 'Learn allocation',
-    text: 'We deploy money based on our experience, so you learn the hardest skill of all: how much to put where, and when.',
+    title: 'You learn allocation',
+    text: 'Capital is deployed based on our experience, so you learn how much to allocate and when, not only what to buy.',
   },
 ]
 
 export const JOURNEY = [
-  { week: 'Day 0', title: 'Join the batch', text: 'Become a member and get onboarded into your batch community.' },
-  { week: 'Month 1', title: 'Live foundation course', text: 'Live classes covering how to read businesses, numbers and valuations.' },
-  { week: 'Batch start', title: 'Portfolio from scratch', text: 'We build the model portfolio live — every buy explained, every size justified.' },
-  { week: 'Every week', title: 'Q&A + updates', text: 'Weekly live sessions to question us, plus thesis updates as news breaks.' },
-  { week: 'Year end', title: 'Independent investor', text: 'You leave with a process, a playbook and the confidence to run your own money.' },
+  { when: 'Onboarding', title: 'Join the batch', text: 'Membership is activated and you are added to your batch.' },
+  { when: 'Month 1', title: 'Live course', text: 'Live classes on reading businesses, financial statements and valuation.' },
+  { when: 'Batch start', title: 'Portfolio construction', text: 'The model portfolio is built from scratch, with each position explained.' },
+  { when: 'Weekly', title: 'Q&A and updates', text: 'Live sessions to review developments and answer member questions.' },
+  { when: 'Ongoing', title: 'Daily dashboard', text: 'A daily summary to help you follow the markets closely.' },
 ]
 
 export const STOCKS = [
   {
     name: 'Investment & Precision Castings',
-    sector: 'Engineering · Castings',
-    note: 'Precision investment castings for auto, industrial and export markets.',
+    sector: 'Engineering',
+    note: 'Precision investment castings for automotive, industrial and export markets.',
   },
   {
     name: 'Marksans Pharma',
     sector: 'Pharmaceuticals',
-    note: 'Global generics and OTC formulations with a strong export footprint.',
+    note: 'Generic and OTC formulations with a significant export business.',
   },
   {
     name: 'Yash Highvoltage',
     sector: 'Electrical Equipment',
-    note: 'Transformer bushings riding the power transmission capex cycle.',
+    note: 'Transformer bushings, linked to the power transmission capex cycle.',
   },
   {
     name: 'Aimtron Electronics',
     sector: 'Electronics Manufacturing',
-    note: 'EMS and PCB design play on India’s electronics manufacturing push.',
+    note: 'Electronics manufacturing services and PCB design.',
   },
   {
     name: 'Standard Electricals',
     sector: 'Electricals',
-    note: 'Electrical products business positioned on infrastructure demand.',
+    note: 'Electrical products business with exposure to infrastructure demand.',
   },
 ]
 
 export const OFFERINGS = [
   {
-    icon: 'PieChart',
     title: 'Model Portfolio',
-    text: 'A real portfolio built from scratch — every entry, exit and sizing decision explained in detail.',
-    size: 'lg',
+    text: 'A portfolio built from scratch at the start of the batch, with every entry, exit and position size explained.',
   },
   {
-    icon: 'GraduationCap',
     title: 'Live Course for Learners',
-    text: 'Structured live classes in your first month to build a rock-solid foundation.',
+    text: 'Structured live classes in the first month covering the foundations of equity research.',
   },
   {
-    icon: 'LayoutDashboard',
     title: 'Exclusive Daily Dashboard',
-    text: 'Listen to the markets closely with a daily snapshot curated by us.',
+    text: 'A daily summary of market developments relevant to members.',
   },
   {
-    icon: 'MessagesSquare',
-    title: 'Weekly Q&A Sessions',
-    text: 'Bring your questions — we answer them live, every single week.',
+    title: 'Weekly Q&A Session',
+    text: 'A live session every week to discuss the portfolio and answer member questions.',
   },
-  {
-    icon: 'FileText',
-    title: 'Full Thesis Access',
-    text: 'Read the complete reasoning behind every idea, not just the name of the stock.',
-  },
-]
-
-export const COMPARISON = [
-  { feature: 'Real money deployed in front of you', us: true, them: false },
-  { feature: 'Portfolio built from scratch each batch', us: true, them: false },
-  { feature: 'Position sizing & allocation explained', us: true, them: false },
-  { feature: 'Live classes + weekly Q&A', us: true, them: 'Sometimes' },
-  { feature: 'Recorded theory videos', us: true, them: true },
-  { feature: 'Buy/sell tips without reasoning', us: false, them: 'Often' },
 ]
 
 export const FAQS = [
   {
     q: 'Who is INVESCOM for?',
-    a: 'Anyone who wants to learn how to research, pick and allocate to stocks on their own — from first-time investors to experienced ones who want a structured, repeatable process.',
+    a: 'Anyone who wants to learn how to research, select and allocate to stocks independently. The programme suits first-time investors as well as experienced investors looking for a structured process.',
   },
   {
-    q: 'What does “Learn by Doing” actually mean?',
-    a: 'Instead of only theory, we build a model portfolio from scratch at the start of each batch and walk you through every idea, thesis and allocation decision as it happens — in real time.',
+    q: 'What does "learn by doing" mean?',
+    a: 'At the start of each batch we build a model portfolio from scratch. Members follow each idea, thesis and allocation decision as it is made, rather than learning from theory alone.',
   },
   {
-    q: 'How much does the membership cost?',
-    a: 'The introductory offer is ₹9,999 for the first year. From the second year onwards, the membership renews at ₹15,000 per year.',
+    q: 'What is the membership fee?',
+    a: 'The introductory fee is ₹9,999 for the first year. From the second year, the membership renews at ₹15,000 per year.',
   },
   {
-    q: 'Do you give buy/sell tips?',
-    a: 'No. Our goal is to make you independent. We share our research and reasoning so you can make your own decisions with confidence.',
+    q: 'Do you provide buy or sell tips?',
+    a: 'No. INVESCOM is an educational programme. We share our research and reasoning so that members can make their own decisions.',
   },
   {
-    q: 'I am a complete beginner. Will I keep up?',
-    a: 'Yes. The live course in your first month is designed for learners and covers the foundations before the portfolio work begins.',
+    q: 'I am a beginner. Is this suitable for me?',
+    a: 'Yes. The live course in the first month covers the foundations before portfolio construction begins.',
   },
   {
     q: 'What happens in the weekly sessions?',
-    a: 'We review portfolio developments, discuss new ideas under research and answer member questions live.',
+    a: 'We review developments in the portfolio companies, discuss ideas under research and answer questions from members.',
   },
   {
-    q: 'Where can I see your content before joining?',
-    a: 'Our YouTube channel @teaminvescom has free videos and market discussions — a great way to see how we think.',
+    q: 'Where can I see your work before joining?',
+    a: 'Our YouTube channel, @teaminvescom, has free videos and market discussions.',
   },
 ]

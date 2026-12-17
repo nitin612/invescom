@@ -1,37 +1,24 @@
 :root {
-  /* Brand — derived from the INVESCOM logo blue */
+  /* Brand colour taken from the INVESCOM logo */
   --primary: #23507a;
-  --primary-dark: #163651;
-  --primary-light: #3a7bb8;
-  --sky: #5fa8e8;
-  --ink: #0a1a2b;
-  --navy: #0d2238;
-  --navy-2: #12304d;
+  --primary-dark: #183b5b;
+  --primary-tint: #eef3f8;
 
-  --text: #142233;
-  --muted: #5b6878;
-  --border: #dde5ee;
-  --tint: #f1f5fa;
+  --ink: #17212c;
+  --text: #2c3743;
+  --muted: #5f6b78;
+  --line: #e2e6eb;
+  --bg-alt: #f6f7f9;
   --white: #ffffff;
-  --gold: #e8b04b;
+  --footer: #13263a;
 
-  /* Categorical chart palette (validated for CVD separation) */
-  --cat-1: #2f6aa3;
-  --cat-2: #2a9d8f;
-  --cat-3: #d99a2b;
-  --cat-4: #8a6fbf;
-  --cat-cash: #b7c3d0;
+  --radius: 4px;
 
-  --radius: 20px;
-  --radius-sm: 12px;
-  --shadow: 0 12px 40px rgba(13, 34, 56, 0.08);
-  --shadow-lg: 0 30px 80px rgba(13, 34, 56, 0.18);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   font-family: var(--font-sans);
+  font-size: 16px;
   color: var(--text);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -45,14 +32,13 @@
 }
 
 html {
-  scroll-padding-top: 96px;
+  scroll-padding-top: 88px;
 }
 
 body {
   margin: 0;
   background: var(--white);
-  line-height: 1.6;
-  overflow-x: hidden;
+  line-height: 1.65;
 }
 
 h1,
@@ -60,18 +46,21 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.15;
   color: var(--ink);
-  letter-spacing: -0.02em;
 }
 
-h1 em,
-h2 em,
-h3 em {
+h1,
+h2 {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.01em;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 p {
@@ -87,22 +76,7 @@ button {
   font-family: inherit;
 }
 
-::selection {
-  background: var(--sky);
-  color: var(--white);
-}
-
 :focus-visible {
-  outline: 2px solid var(--sky);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

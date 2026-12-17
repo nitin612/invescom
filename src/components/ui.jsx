@@ -1,50 +1,35 @@
-import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 
-export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div' }) {
-  const Tag = motion[as]
+export function SectionHeading({ eyebrow, title, sub, align = 'left' }) {
   return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </Tag>
-  )
-}
-
-export function SectionHeading({ eyebrow, title, sub, align = 'center', light = false }) {
-  return (
-    <Reveal className={`section-heading align-${align} ${light ? 'is-light' : ''}`}>
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+    <div className={`section-heading align-${align}`}>
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2>{title}</h2>
       {sub && <p className="section-sub">{sub}</p>}
-    </Reveal>
+    </div>
   )
 }
 
-export function ButtonLink({ to, href, children, variant = 'primary', arrow = false, ...rest }) {
-  const cls = `btn btn-${variant}`
-  const content = (
-    <>
-      <span>{children}</span>
-      {arrow && <ArrowRight size={18} className="btn-arrow" />}
-    </>
-  )
+export function ButtonLink({ to, href, children, variant = 'primary', className = '' }) {
+  const cls = `btn btn-${variant} ${className}`.trim()
   if (href) {
     return (
-      <a href={href} className={cls} target="_blank" rel="noreferrer" {...rest}>
-        {content}
+      <a href={href} className={cls} target="_blank" rel="noreferrer">
+        {children}
       </a>
     )
   }
   return (
-    <Link to={to} className={cls} {...rest}>
-      {content}
+    <Link to={to} className={cls}>
+      {children}
+    </Link>
+  )
+}
+
+export function TextLink({ to, children }) {
+  return (
+    <Link to={to} className="text-link">
+      {children} <span aria-hidden="true">→</span>
     </Link>
   )
 }
@@ -52,34 +37,10 @@ export function ButtonLink({ to, href, children, variant = 'primary', arrow = fa
 export function PageHeader({ eyebrow, title, sub }) {
   return (
     <section className="page-header">
-      <div className="grid-bg" aria-hidden="true" />
-      <div className="glow glow-a" aria-hidden="true" />
-      <div className="container page-header-inner">
-        <motion.span
-          className="eyebrow"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          {eyebrow}
-        </motion.span>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {title}
-        </motion.h1>
-        {sub && (
-          <motion.p
-            className="page-header-sub"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {sub}
-          </motion.p>
-        )}
+      <div className="container">
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <h1>{title}</h1>
+        {sub && <p className="page-header-sub">{sub}</p>}
       </div>
     </section>
   )

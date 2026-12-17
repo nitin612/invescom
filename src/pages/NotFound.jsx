@@ -3,11 +3,11 @@ import { ButtonLink, PageHeader } from '../components/ui'
 export default function NotFound() {
   return (
     <>
-      <PageHeader eyebrow="404" title="This page went off the chart" sub="The page you're looking for doesn't exist." />
-      <section className="section center">
-        <ButtonLink to="/" variant="primary" arrow>
-          Back to home
-        </ButtonLink>
+      <PageHeader eyebrow="404" title="Page not found" sub="The page you are looking for does not exist." />
+      <section className="section">
+        <div className="container">
+          <ButtonLink to="/">Back to home</ButtonLink>
+        </div>
       </section>
     </>
   )

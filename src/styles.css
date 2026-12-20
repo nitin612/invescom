@@ -741,15 +741,10 @@ em {
 }
 
 .mobile-join {
-  margin-top: auto;
-  min-height: 52px;
-  font-size: 15.5px;
+  align-self: flex-start;
+  margin-top: -4px;
   animation: menuIn 0.6s var(--ease) both;
   animation-delay: calc(60ms + var(--i) * 45ms);
-}
-
-.mobile-join .btn-join-cap {
-  width: 52px;
 }
 
 @keyframes menuReveal {

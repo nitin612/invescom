@@ -1,143 +1,176 @@
+import mayankPhoto from '../assets/mentors/mayank.jpg'
+import vinayakPhoto from '../assets/mentors/vinayak.jpg'
+
 export const YOUTUBE_URL = 'https://www.youtube.com/@teaminvescom'
 export const CONTACT_EMAIL = 'hello@invescom.in'
+export const WHATSAPP = { display: '+91 88722 86363', url: 'https://wa.me/918872286363' }
 
+// Amounts in rupees. Used by the landing page, the join page and the payment stub.
 export const PRICE = {
-  intro: '9,999',
-  renewal: '15,000',
+  intro: 9999,
+  renewal: 15000,
 }
 
+export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
+
 export const NAV_LINKS = [
-  { to: '/mentors', label: "Who You'll Be Working With" },
-  { to: '/model-portfolio', label: 'Learn By Doing' },
-  { to: '/track-record', label: 'Track Record' },
-  { to: '/membership', label: 'Offering' },
-  { to: '/faqs', label: 'FAQs' },
+  { id: 'mentors', label: "Who You'll Work With" },
+  { id: 'approach', label: 'Learn By Doing' },
+  { id: 'track-record', label: 'Track Record' },
+  { id: 'offering', label: 'Offering' },
+  { id: 'faqs', label: 'FAQs' },
 ]
 
+// Photos are cropped from the YouTube banner for now. Replace with proper portraits when available.
+// Add an `experience` line to each mentor once it is confirmed; the card shows it when present.
 export const MENTORS = [
   {
     slug: 'mayank',
     name: 'Mayank',
-    initials: 'M',
-    credential: 'MBA, University of Oxford',
     role: 'Co-founder',
-    bio: 'Mayank combines the analytical training of an Oxford MBA with hands-on experience researching listed Indian businesses. His work focuses on business quality, capital allocation and position sizing.',
+    credential: 'MBA, University of Oxford',
+    short: 'Oxford MBA',
+    photo: mayankPhoto,
   },
   {
     slug: 'vinayak',
     name: 'Vinayak',
-    initials: 'V',
-    credential: 'IIM Indore',
     role: 'Co-founder',
-    bio: 'Vinayak is an IIM Indore alumnus who has spent years following Indian small and mid-cap companies, with a focus on annual reports, management commentary and industry cycles.',
+    credential: 'IIM Indore',
+    short: 'IIM Indore',
+    photo: vinayakPhoto,
   },
 ]
 
-export const APPROACH_POINTS = [
+export const APPROACH_STEPS = [
   {
-    title: 'Independence is the objective',
-    text: 'Our aim is to make you an independent investor who can research, decide and allocate without relying on tips.',
+    title: 'Independence is the aim',
+    text: 'Our aim is to make you an independent investor, someone who can research, decide and allocate without waiting for anyone else.',
+    caption: 'Every member starts here',
   },
   {
-    title: 'Contributions are placed in a fund',
-    text: 'Your contribution to INVESCOM is placed in a fund for your batch.',
+    title: 'Your contribution is placed in a fund',
+    text: 'Your contribution to INVESCOM is placed in a fund that belongs to your batch.',
+    caption: 'Contributions pooled for the batch',
   },
   {
     title: 'The portfolio is built in front of you',
-    text: 'At the start of each batch, the fund is used to build a portfolio from scratch, with members following every step.',
+    text: 'When your batch starts, that fund is used to build a portfolio from scratch, right in front of you.',
+    caption: 'Positions opened from zero',
   },
   {
-    title: 'Ideas, thesis and updates are shared',
-    text: 'We share each idea, the investment thesis, updates on developments and our expectations.',
+    title: 'Ideas, thesis and updates, shared',
+    text: 'We share every idea, the thesis behind it, updates as the business develops, and what we expect from it.',
+    caption: 'Each position carries its reasoning',
   },
   {
     title: 'You learn allocation',
-    text: 'Capital is deployed based on our experience, so you learn how much to allocate and when, not only what to buy.',
+    text: 'Money is deployed based on our experience. You see how much goes where, and why, which is the part most courses never teach.',
+    caption: 'Sizing follows conviction',
   },
-]
-
-export const JOURNEY = [
-  { when: 'Onboarding', title: 'Join the batch', text: 'Membership is activated and you are added to your batch.' },
-  { when: 'Month 1', title: 'Live course', text: 'Live classes on reading businesses, financial statements and valuation.' },
-  { when: 'Batch start', title: 'Portfolio construction', text: 'The model portfolio is built from scratch, with each position explained.' },
-  { when: 'Weekly', title: 'Q&A and updates', text: 'Live sessions to review developments and answer member questions.' },
-  { when: 'Ongoing', title: 'Daily dashboard', text: 'A daily summary to help you follow the markets closely.' },
 ]
 
 export const STOCKS = [
   {
     name: 'Investment & Precision Castings',
     sector: 'Engineering',
-    note: 'Precision investment castings for automotive, industrial and export markets.',
+    note: 'Precision investment castings for automotive, industrial and export customers.',
+    weight: 24,
   },
   {
     name: 'Marksans Pharma',
     sector: 'Pharmaceuticals',
-    note: 'Generic and OTC formulations with a significant export business.',
+    note: 'Generic and OTC formulations with a large export business.',
+    weight: 22,
   },
   {
     name: 'Yash Highvoltage',
-    sector: 'Electrical Equipment',
-    note: 'Transformer bushings, linked to the power transmission capex cycle.',
+    sector: 'Electrical equipment',
+    note: 'Transformer bushings, tied to the power transmission build out.',
+    weight: 20,
   },
   {
     name: 'Aimtron Electronics',
-    sector: 'Electronics Manufacturing',
+    sector: 'Electronics manufacturing',
     note: 'Electronics manufacturing services and PCB design.',
+    weight: 18,
   },
   {
     name: 'Standard Electricals',
     sector: 'Electricals',
-    note: 'Electrical products business with exposure to infrastructure demand.',
+    note: 'Electrical products with exposure to infrastructure demand.',
+    weight: 16,
   },
 ]
 
 export const OFFERINGS = [
   {
     title: 'Model Portfolio',
-    text: 'A portfolio built from scratch at the start of the batch, with every entry, exit and position size explained.',
+    text: 'Built from scratch at the start of your batch, with every entry and position size explained.',
   },
   {
-    title: 'Live Course for Learners',
-    text: 'Structured live classes in the first month covering the foundations of equity research.',
+    title: 'Live course for learners',
+    text: 'Live classes through your first month, covering how to read a business and its numbers.',
   },
   {
-    title: 'Exclusive Daily Dashboard',
-    text: 'A daily summary of market developments relevant to members.',
+    title: 'Exclusive daily dashboard',
+    text: 'A daily read on the market so you can listen to it closely, without the noise.',
   },
   {
-    title: 'Weekly Q&A Session',
-    text: 'A live session every week to discuss the portfolio and answer member questions.',
+    title: 'Weekly Q&A session with us',
+    text: 'Bring your questions every week. We walk through the portfolio and what has changed.',
   },
 ]
 
 export const FAQS = [
   {
     q: 'Who is INVESCOM for?',
-    a: 'Anyone who wants to learn how to research, select and allocate to stocks independently. The programme suits first-time investors as well as experienced investors looking for a structured process.',
+    a: 'Anyone who wants to research, select and size positions on their own. First time investors and experienced investors who want a structured process both fit well.',
   },
   {
-    q: 'What does "learn by doing" mean?',
-    a: 'At the start of each batch we build a model portfolio from scratch. Members follow each idea, thesis and allocation decision as it is made, rather than learning from theory alone.',
+    q: 'What does learn by doing mean here?',
+    a: 'At the start of each batch we build a model portfolio from scratch. You follow every idea, thesis and allocation decision as it is made, instead of learning from theory alone.',
   },
   {
-    q: 'What is the membership fee?',
-    a: 'The introductory fee is ₹9,999 for the first year. From the second year, the membership renews at ₹15,000 per year.',
+    q: 'How much does the membership cost?',
+    a: 'The introductory fee is ₹9,999 for the first year. From the second year onwards the membership renews at ₹15,000 per year.',
   },
   {
-    q: 'Do you provide buy or sell tips?',
-    a: 'No. INVESCOM is an educational programme. We share our research and reasoning so that members can make their own decisions.',
+    q: 'Do you give buy or sell tips?',
+    a: 'No. INVESCOM is an educational membership. We share our research and our reasoning so that you can make your own decisions.',
   },
   {
-    q: 'I am a beginner. Is this suitable for me?',
-    a: 'Yes. The live course in the first month covers the foundations before portfolio construction begins.',
+    q: 'I am a complete beginner. Will I keep up?',
+    a: 'Yes. The live course in your first month covers the foundations before the portfolio work gets going.',
   },
   {
-    q: 'What happens in the weekly sessions?',
-    a: 'We review developments in the portfolio companies, discuss ideas under research and answer questions from members.',
+    q: 'What happens in the weekly session?',
+    a: 'We review developments in the portfolio companies, discuss ideas under research and answer your questions live.',
   },
   {
     q: 'Where can I see your work before joining?',
     a: 'Our YouTube channel, @teaminvescom, has free videos and market discussions.',
   },
 ]
+
+// Latest uploads from @teaminvescom (December 2026). Update the list to feature different videos.
+export const VIDEOS = [
+  { id: 'AXxpMiPoOdc', title: 'Deep Dive: A good BESS and EV proxy', length: '35:01' },
+  { id: '5v_j0FFk6n8', title: 'A company proxy to 4 themes: CDMO, Nuclear, Defence, Semiconductor', length: '37:02' },
+  { id: 'vJmTEJq0_8E', title: 'Initiating Coverage: ADF Foods', length: '31:02' },
+  { id: 'ltBoz9yB3J0', title: 'Initiating Coverage: Ddev Plastiks', length: '37:16' },
+  { id: 'GLfeArLTLQM', title: 'Initiating Coverage: Rolex Rings (Growth Resurgence)', length: '30:32' },
+]
+
+// Business details shown on the policy and contact pages. Payment gateways check these match your KYC.
+// Fill in the empty values before going live; the pages hide any line that is still empty.
+export const LEGAL = {
+  name: 'INVESCOM', // Registered business or legal entity name, as on your PAN or GST certificate
+  address: '', // Full registered address
+  phone: '', // Support phone number, e.g. +91 98xxx xxxxx
+  email: CONTACT_EMAIL,
+  gstin: '',
+  jurisdiction: 'India', // City for the courts clause, e.g. 'Jalandhar, Punjab'
+  updated: '20 December 2026',
+  supportHours: 'Monday to Saturday, 10 am to 6 pm IST',
+}

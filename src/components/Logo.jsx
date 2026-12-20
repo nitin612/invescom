@@ -1,4 +1,4 @@
-// Vector recreation of the INVESCOM "iNV" mark so it stays crisp and can take any color.
+// Vector version of the INVESCOM "iNV" mark, so it stays crisp and takes any colour.
 export function LogoMark({ size = 40, className = '' }) {
   return (
     <svg
@@ -17,14 +17,23 @@ export function LogoMark({ size = 40, className = '' }) {
   )
 }
 
-export function Logo({ size = 40, light = false }) {
+export function Wordmark({ light = false }) {
   return (
-    <span className={`brand ${light ? 'brand-light' : ''}`}>
-      <LogoMark size={size} className="brand-mark" />
-      <span className="brand-text">
-        <span className="brand-name">INVESCOM</span>
-        <span className="brand-tag">Become Independent</span>
+    <span className={`wordmark ${light ? 'wordmark-light' : ''}`}>
+      <LogoMark size={34} className="wordmark-mark" />
+      <span className="wordmark-text">
+        <span className="wordmark-name">INVESCOM</span>
+        <span className="wordmark-tag">Become Independent</span>
       </span>
     </span>
+  )
+}
+
+// The tick from the logo, used as a small marker across the site.
+export function Tick({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`tick ${className}`} aria-hidden="true">
+      <path d="M3 11 5.7 13.9 20.6 0 3 24Z" fill="currentColor" />
+    </svg>
   )
 }

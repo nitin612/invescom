@@ -1,13 +1,12 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
-import Mentors from './pages/Mentors'
-import ModelPortfolio from './pages/ModelPortfolio'
-import TrackRecord from './pages/TrackRecord'
-import Membership from './pages/Membership'
-import Faqs from './pages/Faqs'
+import Join from './pages/Join'
+import JoinStatus from './pages/JoinStatus'
+import Policy from './pages/Policy'
 import Contact from './pages/Contact'
-import NotFound from './pages/NotFound'
+
+const POLICY_PATHS = ['terms', 'privacy', 'refund-policy', 'delivery-policy']
 
 export default function App() {
   return (
@@ -15,13 +14,13 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="mentors" element={<Mentors />} />
-          <Route path="model-portfolio" element={<ModelPortfolio />} />
-          <Route path="track-record" element={<TrackRecord />} />
-          <Route path="membership" element={<Membership />} />
-          <Route path="faqs" element={<Faqs />} />
+          <Route path="join" element={<Join />} />
+          <Route path="join/status" element={<JoinStatus />} />
+          {POLICY_PATHS.map((p) => (
+            <Route key={p} path={p} element={<Policy />} />
+          ))}
           <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

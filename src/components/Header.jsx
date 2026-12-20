@@ -1,25 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from './Arrow'
-import { MailIcon, WhatsAppIcon, YouTubeIcon } from './Icons'
-import { LogoMark, Tick, Wordmark } from './Logo'
-import { CONTACT_EMAIL, NAV_LINKS, PRICE, WHATSAPP, YOUTUBE_URL, formatINR } from '../data/site'
-
-// The section the visitor is currently reading, so the menu can mark it.
-function currentSection() {
-  const line = window.innerHeight * 0.4
-  let current = null
-  for (const l of NAV_LINKS) {
-    const el = document.getElementById(l.id)
-    if (el && el.getBoundingClientRect().top < line) current = l.id
-  }
-  return current
-}
+import { Wordmark } from './Logo'
+import { CONTACT_EMAIL, NAV_LINKS, WHATSAPP, YOUTUBE_URL } from '../data/site'
 
 export default function Header({ compact = false }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [here, setHere] = useState(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -46,10 +33,7 @@ export default function Header({ compact = false }) {
     }
   }, [open])
 
-  const toggle = () => {
-    if (!open) setHere(currentSection())
-    setOpen((v) => !v)
-  }
+  const toggle = () => setOpen((v) => !v)
   const close = () => setOpen(false)
 
   return (
@@ -103,72 +87,29 @@ export default function Header({ compact = false }) {
 
       {!compact && (
         <div id="mobile-menu" className="mobile-menu" hidden={!open}>
-          <LogoMark size={420} className="mobile-watermark" />
           <div className="wrap mobile-menu-inner">
-            <p className="mobile-kicker">
-              <Tick /> Explore the membership
-            </p>
-
             <nav aria-label="Sections">
-              <ol className="mobile-links">
+              <ul className="mobile-links">
                 {NAV_LINKS.map((l, i) => (
                   <li key={l.id} style={{ '--i': i }}>
-                    <a
-                      href={`#${l.id}`}
-                      onClick={close}
-                      aria-current={here === l.id ? 'location' : undefined}
-                    >
-                      <span className="mobile-n num">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="mobile-text">
-                        <span className="mobile-label">{l.label}</span>
-                        <span className="mobile-hint">{here === l.id ? 'You are here' : l.hint}</span>
-                      </span>
-                      <span className="mobile-go" aria-hidden="true">
-                        <Arrow />
-                      </span>
+                    <a href={`#${l.id}`} onClick={close}>
+                      {l.label}
                     </a>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </nav>
 
             <div className="mobile-foot" style={{ '--i': NAV_LINKS.length }}>
-              <div className="mobile-card">
-                <div className="mobile-card-top">
-                  <p className="mobile-card-kicker">Next batch</p>
-                  <p className="mobile-price">
-                    <span className="num">{formatINR(PRICE.intro)}</span>
-                    <span>first year</span>
-                  </p>
-                </div>
-                <Link to="/join" className="btn-join btn-join-light" onClick={close}>
-                  <span className="btn-join-label">Join the batch</span>
-                  <span className="btn-join-cap" aria-hidden="true">
-                    <Arrow />
-                  </span>
-                </Link>
-              </div>
-
-              <ul className="mobile-contact">
-                <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`}>
-                    <MailIcon />
-                    Email
-                  </a>
-                </li>
-                <li>
-                  <a href={WHATSAPP.url} target="_blank" rel="noreferrer">
-                    <WhatsAppIcon />
-                    WhatsApp
-                  </a>
-                </li>
-                <li>
-                  <a href={YOUTUBE_URL} target="_blank" rel="noreferrer">
-                    <YouTubeIcon />
-                    YouTube
-                  </a>
-                </li>
-              </ul>
+              <p className="mobile-contact">
+                <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
+                <a href={WHATSAPP.url} target="_blank" rel="noreferrer">
+                  WhatsApp
+                </a>
+                <a href={YOUTUBE_URL} target="_blank" rel="noreferrer">
+                  YouTube
+                </a>
+              </p>
             </div>
           </div>
         </div>

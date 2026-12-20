@@ -14,11 +14,11 @@ export const PRICE = {
 export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
 
 export const NAV_LINKS = [
-  { id: 'mentors', label: "Who You'll Work With", hint: 'Mayank and Vinayak' },
-  { id: 'approach', label: 'Learn By Doing', hint: 'The model portfolio method' },
-  { id: 'track-record', label: 'Track Record', hint: 'The stock list, so far' },
-  { id: 'offering', label: 'Offering', hint: 'What your membership includes' },
-  { id: 'faqs', label: 'FAQs', hint: 'Answers before you join' },
+  { id: 'mentors', label: "Who You'll Work With" },
+  { id: 'approach', label: 'Learn By Doing' },
+  { id: 'track-record', label: 'Track Record' },
+  { id: 'offering', label: 'Offering' },
+  { id: 'faqs', label: 'FAQs' },
 ]
 
 // Photos are cropped from the YouTube banner for now. Replace with proper portraits when available.

@@ -38,6 +38,8 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
+  /* Keep the scrollbar space reserved, so locking the page for the menu does not shift the layout. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -736,30 +738,6 @@ em {
 .mobile-links a:hover,
 .mobile-links a:active {
   color: var(--blue);
-}
-
-.mobile-foot {
-  margin-top: auto;
-  display: grid;
-  gap: 14px;
-  animation: menuIn 0.6s var(--ease) both;
-  animation-delay: calc(60ms + var(--i) * 45ms);
-}
-
-.mobile-contact {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  font-size: 14px;
-}
-
-.mobile-contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 @keyframes menuReveal {

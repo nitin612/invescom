@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from './Arrow'
 import { Wordmark } from './Logo'
-import { CONTACT_EMAIL, NAV_LINKS, WHATSAPP, YOUTUBE_URL } from '../data/site'
+import { NAV_LINKS } from '../data/site'
 
 export default function Header({ compact = false }) {
   const [scrolled, setScrolled] = useState(false)
@@ -99,18 +99,6 @@ export default function Header({ compact = false }) {
                 ))}
               </ul>
             </nav>
-
-            <div className="mobile-foot" style={{ '--i': NAV_LINKS.length }}>
-              <p className="mobile-contact">
-                <a href={`mailto:${CONTACT_EMAIL}`}>Email</a>
-                <a href={WHATSAPP.url} target="_blank" rel="noreferrer">
-                  WhatsApp
-                </a>
-                <a href={YOUTUBE_URL} target="_blank" rel="noreferrer">
-                  YouTube
-                </a>
-              </p>
-            </div>
           </div>
         </div>
       )}

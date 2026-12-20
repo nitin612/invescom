@@ -1,15 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { LogoMark, Tick } from '../components/Logo'
+import { LogoMark } from '../components/Logo'
 import Arrow from '../components/Arrow'
 import QuestionForm from '../components/QuestionForm'
 import ThesisPreview from '../sections/ThesisPreview'
 import {
   APPROACH_STEPS,
+  BATCH,
+  COMPARISON,
   FAQS,
+  HERO_PHOTO,
   MENTORS,
   OFFERINGS,
+  PILLARS,
   PRICE,
+  REVIEWS,
+  STATS,
   STOCKS,
   VIDEOS,
   YOUTUBE_URL,
@@ -19,115 +25,108 @@ import {
 
 // Hero
 
-// The tick from the logo, drawn and then carried on as a rising portfolio line.
-function HeroLine() {
+function BatchStrip() {
+  const parts = [BATCH.status, BATCH.startDate && `Starts ${BATCH.startDate}`, BATCH.seats && `${BATCH.seats} seats`]
   return (
-    <svg className="hero-line" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#22507a" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#22507a" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0" />
-          <stop offset="35%" stopColor="#fff" stopOpacity="1" />
-        </linearGradient>
-        <mask id="heroMask">
-          <rect x="0" y="0" width="1000" height="600" fill="url(#heroFade)" />
-        </mask>
-      </defs>
-      <path
-        className="hero-area"
-        d="M70 330 L180 445 L270 380 L330 402 L430 300 L492 328 L590 222 L652 246 L752 148 L812 170 L950 48 L950 600 L70 600 Z"
-        fill="url(#heroFill)"
-        mask="url(#heroMask)"
-      />
-      <path
-        className="hero-stroke"
-        pathLength="1"
-        d="M70 330 L180 445 L270 380 L330 402 L430 300 L492 328 L590 222 L652 246 L752 148 L812 170 L950 48"
-        fill="none"
-        stroke="#22507a"
-        strokeWidth="2.25"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <g className="hero-nodes">
-        <g style={{ '--d': '1.1s' }}>
-          <circle cx="430" cy="300" r="5" />
-          <text x="446" y="292">Idea</text>
-        </g>
-        <g style={{ '--d': '1.5s' }}>
-          <circle cx="590" cy="222" r="5" />
-          <text x="606" y="214">Thesis</text>
-        </g>
-        <g style={{ '--d': '1.9s' }}>
-          <circle cx="752" cy="148" r="5" />
-          <text x="768" y="140">Allocation</text>
-        </g>
-        <g style={{ '--d': '2.3s' }} className="hero-node-end">
-          <circle cx="950" cy="48" r="7" />
-        </g>
-      </g>
-    </svg>
+    <p className="batch-strip">
+      <span className="batch-dot" aria-hidden="true" />
+      <strong>{BATCH.name}</strong>
+      {parts.filter(Boolean).map((p) => (
+        <span key={p} className="batch-part">
+          {p}
+        </span>
+      ))}
+    </p>
   )
 }
 
 function Hero() {
+  const [a, b] = MENTORS
   return (
-    <section className="hero dotted" id="top">
-      <HeroLine />
-      <div className="wrap hero-inner">
-        <p className="kicker hero-kicker">
-          <Tick /> A membership for Indian equity investors
-        </p>
-        <h1 className="hero-title">
-          <span className="line">
-            <span>Become an</span>
-          </span>{' '}
-          <span className="line">
-            <span>
-              <em>independent</em>
-            </span>
-          </span>{' '}
-          <span className="line">
-            <span>investor.</span>
-          </span>
-        </h1>
-        <div className="hero-foot">
-          <p className="hero-sub">
-            The only membership where we build a real portfolio from scratch, in front of you. Every idea, every thesis
-            and every rupee of allocation, explained while it happens.
+    <section className="hero2" id="top">
+      <div className="hero2-glow" aria-hidden="true" />
+      <div className="wrap hero2-grid">
+        <div className="hero2-copy">
+          <BatchStrip />
+          <h1 className="hero2-title">
+            Become an <em>independent</em> investor.
+          </h1>
+          <p className="hero2-sub">
+            The membership where we build a real portfolio from scratch, in front of you. Every idea, every thesis and
+            every rupee of allocation, explained while it happens.
           </p>
-          <div className="hero-actions">
-            <Link to="/join" className="btn-join btn-join-lg">
+          <div className="hero2-actions">
+            <Link to="/join" className="btn-join btn-join-lg btn-join-action">
               <span className="btn-join-label">Join the batch</span>
               <span className="btn-join-cap" aria-hidden="true">
                 <Arrow />
               </span>
             </Link>
-            <a href="#approach" className="link-arrow">
-              See how it works <Arrow />
+            <a href="#offering" className="link-arrow">
+              See what&rsquo;s inside <Arrow />
             </a>
+          </div>
+          <div className="hero2-mentors">
+            <span className="hero2-avatars" aria-hidden="true">
+              <img src={a.photo} alt="" />
+              <img src={b.photo} alt="" />
+            </span>
+            <p>
+              Learn with <strong>{a.fullName}</strong> and <strong>{b.fullName}</strong>
+              <span>
+                {a.short} &middot; {b.short}
+              </span>
+            </p>
           </div>
         </div>
 
-        <dl className="hero-facts">
-          <div>
-            <dt>Your mentors</dt>
-            <dd>Oxford MBA and IIM Indore</dd>
+        <div className="hero2-visual">
+          <div className="hero2-photo">
+            <img
+              src={HERO_PHOTO}
+              alt={`${a.fullName} and ${b.fullName}, co-founders of INVESCOM`}
+              fetchPriority="high"
+            />
           </div>
-          <div>
-            <dt>The method</dt>
-            <dd>A portfolio built live</dd>
+          <div className="float-card float-portfolio" aria-hidden="true">
+            <p className="float-head">
+              <span>Model portfolio</span>
+              <span className="float-tag">Built live</span>
+            </p>
+            <ul>
+              {STOCKS.map((s) => (
+                <li key={s.name}>
+                  <span className="float-name">{s.name.split(' ')[0]}</span>
+                  <span className="float-bar">
+                    <span style={{ width: `${s.weight * 3.6}%` }} />
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
-            <dt>First year</dt>
-            <dd>
-              <span className="num">{formatINR(PRICE.intro)}</span> introductory
-            </dd>
+          <div className="float-card float-live" aria-hidden="true">
+            <span className="live-dot" />
+            <span>
+              <strong>Weekly live Q&amp;A</strong>
+              <span>With {a.name} and {b.name}</span>
+            </span>
           </div>
-        </dl>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Proof() {
+  return (
+    <section className="proof" aria-label="INVESCOM in numbers">
+      <div className="wrap proof-grid">
+        {STATS.map((s) => (
+          <div key={s.label} className="proof-item" data-reveal>
+            <p className="proof-value">{s.value}</p>
+            <p className="proof-label">{s.label}</p>
+          </div>
+        ))}
       </div>
     </section>
   )
@@ -139,11 +138,11 @@ function MentorCard({ mentor, side }) {
   return (
     <article className={`mentor mentor-${side}`} data-reveal>
       <div className="mentor-photo">
-        <img src={mentor.photo} alt={`${mentor.name}, ${mentor.role} of INVESCOM`} loading="lazy" />
+        <img src={mentor.photo} alt={`${mentor.fullName}, ${mentor.role} of INVESCOM`} loading="lazy" />
       </div>
       <div className="mentor-body">
         <p className="mentor-role">{mentor.role}</p>
-        <h3 className="mentor-name">{mentor.name}</h3>
+        <h3 className="mentor-name">{mentor.fullName}</h3>
         <dl className="mentor-facts">
           <div>
             <dt>Education</dt>
@@ -197,15 +196,47 @@ function Mentors() {
   )
 }
 
-function Insight() {
+// What is INVESCOM
+
+const PILLAR_ICONS = {
+  Learn: 'M4 6.5c3-1.6 5.6-1.6 8 0v11c-2.4-1.6-5-1.6-8 0Zm8 0c2.4-1.6 5-1.6 8 0v11c-3-1.6-5.6-1.6-8 0',
+  Track: 'M4 18h16M6 15l4-4 3 3 5-6M15 8h3v3',
+  Allocate: 'M12 4v8l6.5 4.2M12 4a8 8 0 1 0 6.5 12.2',
+}
+
+function Pillars() {
   return (
-    <section className="insight" aria-label="Our aim">
+    <section className="section pillars-section" id="about">
       <div className="wrap">
-        <p className="insight-text" data-reveal>
-          One <em>insight</em> can change your life.
-          <br />
-          Our <em>aim</em> is to deliver that insight.
-        </p>
+        <div className="pillars-head" data-reveal>
+          <div>
+            <p className="kicker">What is INVESCOM?</p>
+            <h2 className="section-title">
+              Not tips. Not theory. <em>A portfolio,</em> built with you.
+            </h2>
+          </div>
+          <p className="pillars-quote">
+            One insight can change your life. <em>Our aim is to deliver that insight.</em>
+          </p>
+        </div>
+        <div className="pillars-grid">
+          {PILLARS.map((p, i) => (
+            <article key={p.title} className="pillar" data-reveal style={{ '--i': i }}>
+              <div className={`pillar-media ${p.image ? 'has-image' : ''}`}>
+                {p.image ? (
+                  <img src={p.image} alt="" loading="lazy" />
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={PILLAR_ICONS[p.title]} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
+                <span className="pillar-n num">{String(i + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -316,7 +347,7 @@ function Approach() {
 function TrackRecord() {
   return (
     <section className="section ledger-section" id="track-record">
-      <div className="wrap ledger-grid">
+      <div className="wrap ledger-solo">
         <div className="ledger" data-reveal>
           <header className="ledger-head">
             <p className="kicker kicker-light">Track record</p>
@@ -348,34 +379,6 @@ function TrackRecord() {
           </table>
         </div>
 
-        <div className="offering" id="offering" data-reveal>
-          <p className="kicker kicker-light">Offering</p>
-          <h2 className="section-title section-title-light">
-            What you <em>get.</em>
-          </h2>
-          <ol className="offer-list">
-            {OFFERINGS.map((o, i) => (
-              <li key={o.title}>
-                <span className="offer-n">{['i', 'ii', 'iii', 'iv'][i]}</span>
-                <div>
-                  <h3>{o.title}</h3>
-                  <p>{o.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="offer-price">
-            <div>
-              <p className="offer-amount num">{formatINR(PRICE.intro)}</p>
-              <p className="offer-terms">
-                Introductory offer. Then {formatINR(PRICE.renewal)} per year from your 2nd year onwards.
-              </p>
-            </div>
-            <Link to="/join" className="btn btn-cream">
-              Join <Arrow />
-            </Link>
-          </div>
-        </div>
       </div>
     </section>
   )
@@ -465,56 +468,261 @@ function Videos() {
   )
 }
 
-// Join
+// Inside the membership
 
-function JoinBand() {
+function MockWindow({ title, children, note = 'Illustration' }) {
   return (
-    <section className="section join-section dotted" id="join">
+    <div className="mock" aria-hidden="true">
+      <div className="mock-bar">
+        <span className="mock-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="mock-title">{title}</span>
+        <span className="mock-note">{note}</span>
+      </div>
+      <div className="mock-body">{children}</div>
+    </div>
+  )
+}
+
+function Inside() {
+  const [a, b] = MENTORS
+  return (
+    <section className="section inside-section" id="offering">
+      <div className="inside-glow" aria-hidden="true" />
       <div className="wrap">
-        <div className="certificate" data-reveal>
-          <LogoMark size={520} className="certificate-watermark" />
-          <div className="certificate-inner">
-            <div className="certificate-main">
-              <div className="certificate-seal" aria-hidden="true">
-                <svg viewBox="0 0 120 120">
-                  <defs>
-                    <path id="sealPath" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0" />
-                  </defs>
-                  <text>
-                    <textPath href="#sealPath">INVESCOM • BECOME INDEPENDENT • MEMBER •</textPath>
-                  </text>
-                </svg>
-                <LogoMark size={30} className="certificate-seal-mark" />
-              </div>
-              <p className="kicker">Join us today</p>
-              <h2 className="certificate-title">
-                Your seat in the <em>next batch.</em>
-              </h2>
-              <div className="certificate-price">
-                <span className="num">{formatINR(PRICE.intro)}</span>
-                <span className="certificate-per">first year</span>
-              </div>
-              <p className="certificate-terms">
-                Introductory offer. {formatINR(PRICE.renewal)} per year from the 2nd year onwards.
-              </p>
+        <header className="inside-head" data-reveal>
+          <p className="kicker kicker-light">Inside the membership</p>
+          <h2 className="section-title section-title-light">
+            Four things you get <em>as a member.</em>
+          </h2>
+        </header>
+
+        <div className="inside-grid">
+          <article className="inside-card inside-wide" data-reveal>
+            <div className="inside-text">
+              <span className="inside-n num">01</span>
+              <h3>{OFFERINGS[0].title}</h3>
+              <p>{OFFERINGS[0].text}</p>
             </div>
-            <div className="certificate-side">
-              <p className="certificate-side-head">Everything included</p>
-              <ul className="certificate-list">
-                {OFFERINGS.map((o) => (
-                  <li key={o.title}>
-                    <Tick /> {o.title}
-                  </li>
-                ))}
-              </ul>
-              <Link to="/join" className="btn-join btn-join-lg">
-                <span className="btn-join-label">Continue to enrolment</span>
-                <span className="btn-join-cap" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </Link>
+            <MockWindow title="Model portfolio">
+              <table className="mock-table">
+                <tbody>
+                  {STOCKS.map((s) => (
+                    <tr key={s.name}>
+                      <td>{s.name}</td>
+                      <td className="mock-sector">{s.sector}</td>
+                      <td className="mock-weight">
+                        <span className="mock-meter">
+                          <span style={{ width: `${s.weight * 3.4}%` }} />
+                        </span>
+                      </td>
+                      <td>
+                        <span className="mock-chip">Thesis</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </MockWindow>
+          </article>
+
+          <article className="inside-card" data-reveal>
+            <div className="inside-text">
+              <span className="inside-n num">02</span>
+              <h3>{OFFERINGS[1].title}</h3>
+              <p>{OFFERINGS[1].text}</p>
             </div>
+            <MockWindow title="Live class">
+              <div className="mock-call">
+                <div className="mock-slide">
+                  <span className="mock-live">Live</span>
+                  <p>How to read a business</p>
+                  <span className="mock-lines">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="mock-people">
+                  <img src={a.photo} alt="" />
+                  <img src={b.photo} alt="" />
+                </div>
+              </div>
+            </MockWindow>
+          </article>
+
+          <article className="inside-card" data-reveal>
+            <div className="inside-text">
+              <span className="inside-n num">03</span>
+              <h3>{OFFERINGS[2].title}</h3>
+              <p>{OFFERINGS[2].text}</p>
+            </div>
+            <MockWindow title="Daily dashboard">
+              <div className="mock-dash">
+                <div className="mock-tile mock-tile-chart">
+                  <span>Market read</span>
+                  <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+                    <path d="M0 30 L15 26 L28 31 L42 20 L56 23 L70 14 L84 18 L98 9 L120 6" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                </div>
+                <div className="mock-tile">
+                  <span>Sectors to watch</span>
+                  <span className="mock-bars">
+                    <i style={{ height: '70%' }} />
+                    <i style={{ height: '45%' }} />
+                    <i style={{ height: '85%' }} />
+                    <i style={{ height: '30%' }} />
+                    <i style={{ height: '60%' }} />
+                  </span>
+                </div>
+                <div className="mock-tile mock-tile-wide">
+                  <span>Results this week</span>
+                  <span className="mock-lines">
+                    <i />
+                    <i />
+                  </span>
+                </div>
+              </div>
+            </MockWindow>
+          </article>
+
+          <article className="inside-card inside-wide" data-reveal>
+            <div className="inside-text">
+              <span className="inside-n num">04</span>
+              <h3>{OFFERINGS[3].title}</h3>
+              <p>{OFFERINGS[3].text}</p>
+            </div>
+            <MockWindow title="Weekly Q&A">
+              <div className="mock-chat">
+                <p className="mock-q">Why is this position smaller than the others?</p>
+                <div className="mock-a">
+                  <img src={a.photo} alt="" />
+                  <p>Our conviction is lower until the next two quarters confirm the margins, so we started small.</p>
+                </div>
+                <p className="mock-q">What would make you add to it?</p>
+              </div>
+            </MockWindow>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Pricing
+
+const Mark = ({ on }) =>
+  on ? (
+    <svg viewBox="0 0 20 20" className="cmp-yes" aria-label="Included">
+      <path d="M4.5 10.5 8.2 14 15.5 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 20 20" className="cmp-no" aria-label="Not included">
+      <path d="M6 10h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+
+function Pricing() {
+  const save = Math.round((1 - PRICE.intro / PRICE.renewal) * 100)
+  return (
+    <section className="section pricing-section dotted" id="join">
+      <div className="wrap">
+        <header className="section-head" data-reveal>
+          <p className="kicker">Membership</p>
+          <h2 className="section-title">
+            One plan. <em>Everything included.</em>
+          </h2>
+        </header>
+
+        <div className="pricing-grid">
+          <div className="plan" data-reveal>
+            <div className="plan-top">
+              <p className="plan-name">{BATCH.name} membership</p>
+              <span className="plan-save">Save {save}%</span>
+            </div>
+            <div className="plan-price">
+              <span className="plan-was num">{formatINR(PRICE.renewal)}</span>
+              <span className="plan-now num">{formatINR(PRICE.intro)}</span>
+              <span className="plan-per">first year</span>
+            </div>
+            <p className="plan-terms">
+              Introductory price. {formatINR(PRICE.renewal)} per year from your 2nd year.
+              {PRICE.taxNote && ` ${PRICE.taxNote}.`}
+            </p>
+            <ul className="plan-list">
+              {OFFERINGS.map((o) => (
+                <li key={o.title}>
+                  <Mark on /> {o.title}
+                </li>
+              ))}
+              <li>
+                <Mark on /> Thesis and updates for every position
+              </li>
+            </ul>
+            <Link to="/join" className="btn-join btn-join-lg btn-join-action plan-cta">
+              <span className="btn-join-label">Join the batch</span>
+              <span className="btn-join-cap" aria-hidden="true">
+                <Arrow />
+              </span>
+            </Link>
+            <p className="plan-fine">Educational membership. Not investment advice.</p>
           </div>
+
+          <div className="compare" data-reveal>
+            <table className="compare-table">
+              <caption className="compare-caption">YouTube channel or membership?</caption>
+              <thead>
+                <tr>
+                  <th scope="col">What you get</th>
+                  <th scope="col">Free channel</th>
+                  <th scope="col" className="compare-member">
+                    Membership
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {COMPARISON.map((r) => (
+                  <tr key={r.feature}>
+                    <th scope="row">{r.feature}</th>
+                    <td>{typeof r.free === 'boolean' ? <Mark on={r.free} /> : r.free}</td>
+                    <td className="compare-member">{typeof r.member === 'boolean' ? <Mark on={r.member} /> : r.member}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// Reviews: only real comments, so the section is left out until there are some.
+
+function Reviews() {
+  if (!REVIEWS.length) return null
+  return (
+    <section className="section reviews-section" id="reviews">
+      <div className="wrap">
+        <header className="section-head" data-reveal>
+          <p className="kicker">In their words</p>
+          <h2 className="section-title">
+            What members <em>say.</em>
+          </h2>
+        </header>
+        <div className="reviews-grid">
+          {REVIEWS.map((r) => (
+            <figure key={r.quote} className="quote-card" data-reveal>
+              <blockquote>{r.quote}</blockquote>
+              <figcaption>
+                <strong>{r.name}</strong>
+                <span>{r.source}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>
@@ -563,13 +771,16 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Proof />
       <Mentors />
-      <Insight />
+      <Pillars />
       <Approach />
       <TrackRecord />
       <ThesisPreview />
+      <Inside />
+      <Pricing />
+      <Reviews />
       <Videos />
-      <JoinBand />
       <Faqs />
     </>
   )

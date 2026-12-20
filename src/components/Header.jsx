@@ -59,7 +59,7 @@ export default function Header({ compact = false }) {
               Back to site
             </Link>
           ) : (
-            <Link to="/join" className="btn-join header-join">
+            <Link to="/join" className="btn-join btn-join-action header-join">
               <span className="btn-join-label">Join the batch</span>
               <span className="btn-join-cap" aria-hidden="true">
                 <Arrow />

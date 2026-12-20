@@ -1,5 +1,8 @@
 import mayankPhoto from '../assets/mentors/mayank.jpg'
 import vinayakPhoto from '../assets/mentors/vinayak.jpg'
+import heroMentors from '../assets/hero-mentors.jpg'
+
+export const HERO_PHOTO = heroMentors
 
 export const YOUTUBE_URL = 'https://www.youtube.com/@teaminvescom'
 export const CONTACT_EMAIL = 'hello@invescom.in'
@@ -9,7 +12,62 @@ export const WHATSAPP = { display: '+91 88722 86363', url: 'https://wa.me/918872
 export const PRICE = {
   intro: 9999,
   renewal: 15000,
+  // Shown under the price once confirmed, for example 'Inclusive of GST'.
+  taxNote: '',
 }
+
+// The batch strip at the top of the page. Fill in startDate (e.g. '5 January 2027') and seats (e.g. 50) when known;
+// empty values are simply left out.
+export const BATCH = {
+  name: 'Batch 1',
+  status: 'Enrolment open',
+  startDate: '',
+  seats: '',
+}
+
+// Checked on the YouTube channel on 20 December 2026. Update as the channel grows.
+export const STATS = [
+  { value: '8,000+', label: 'YouTube subscribers' },
+  { value: '160+', label: 'Research videos published' },
+  { value: 'Oxford', label: 'MBA, University of Oxford' },
+  { value: 'IIM', label: 'IIM Indore alumnus' },
+]
+
+// Optional images for the three pillars: put a file in public/images and set image: '/images/learn.webp'.
+// Prompts for generating them are in docs/image-prompts.md; without an image the card shows a gradient and icon.
+export const PILLARS = [
+  {
+    title: 'Learn',
+    text: 'A live course in your first month on reading a business, its numbers and its management.',
+    image: '',
+  },
+  {
+    title: 'Track',
+    text: 'Follow every position in the model portfolio, with the thesis and each update as it happens.',
+    image: '',
+  },
+  {
+    title: 'Allocate',
+    text: 'See how much money goes where, and why. The skill most investors never get taught.',
+    image: '',
+  },
+]
+
+// Free channel versus membership. true / false render as marks, strings render as text.
+export const COMPARISON = [
+  { feature: 'Deep dive research videos', free: true, member: true },
+  { feature: 'A real portfolio built from scratch, in front of you', free: false, member: true },
+  { feature: 'Thesis and updates for every position', free: false, member: true },
+  { feature: 'Position sizing and allocation explained', free: false, member: true },
+  { feature: 'Live course through your first month', free: false, member: true },
+  { feature: 'Exclusive daily dashboard', free: false, member: true },
+  { feature: 'Weekly live Q&A with Mayank and Vinayak', free: false, member: true },
+  { feature: 'Price', free: 'Free', member: '₹9,999 first year' },
+]
+
+// Real comments from members or viewers only, with their permission. The section stays hidden while this is empty.
+// Shape: { quote: '...', name: 'First name L.', source: 'YouTube comment' }
+export const REVIEWS = []
 
 export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
 
@@ -27,6 +85,7 @@ export const MENTORS = [
   {
     slug: 'mayank',
     name: 'Mayank',
+    fullName: 'Mayank Kapur',
     role: 'Co-founder',
     credential: 'MBA, University of Oxford',
     short: 'Oxford MBA',
@@ -35,6 +94,7 @@ export const MENTORS = [
   {
     slug: 'vinayak',
     name: 'Vinayak',
+    fullName: 'Vinayak Khosla',
     role: 'Co-founder',
     credential: 'IIM Indore',
     short: 'IIM Indore',
@@ -124,6 +184,10 @@ export const OFFERINGS = [
 
 export const FAQS = [
   {
+    q: 'Is INVESCOM a stock market course?',
+    a: 'Not in the usual sense. There is a live course in your first month, but the heart of the membership is a real portfolio that we build and run in front of you, with every decision explained.',
+  },
+  {
     q: 'Who is INVESCOM for?',
     a: 'Anyone who wants to research, select and size positions on their own. First time investors and experienced investors who want a structured process both fit well.',
   },
@@ -138,6 +202,10 @@ export const FAQS = [
   {
     q: 'Do you give buy or sell tips?',
     a: 'No. INVESCOM is an educational membership. We share our research and our reasoning so that you can make your own decisions.',
+  },
+  {
+    q: 'Will I get guaranteed returns?',
+    a: 'No. Nobody can honestly guarantee stock market returns. INVESCOM is about learning to research, track and allocate on your own.',
   },
   {
     q: 'I am a complete beginner. Will I keep up?',

@@ -4,7 +4,6 @@ import { LogoMark, Tick } from '../components/Logo'
 import Arrow from '../components/Arrow'
 import QuestionForm from '../components/QuestionForm'
 import ThesisPreview from '../sections/ThesisPreview'
-import Playground from '../sections/Playground'
 import {
   APPROACH_STEPS,
   FAQS,
@@ -567,7 +566,6 @@ export default function Home() {
       <Mentors />
       <Insight />
       <Approach />
-      <Playground />
       <TrackRecord />
       <ThesisPreview />
       <Videos />

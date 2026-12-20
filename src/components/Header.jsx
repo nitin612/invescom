@@ -99,6 +99,12 @@ export default function Header({ compact = false }) {
                 ))}
               </ul>
             </nav>
+            <Link to="/join" className="btn-join mobile-join" onClick={close} style={{ '--i': NAV_LINKS.length }}>
+              <span className="btn-join-label">Join the batch</span>
+              <span className="btn-join-cap" aria-hidden="true">
+                <Arrow />
+              </span>
+            </Link>
           </div>
         </div>
       )}

@@ -19,9 +19,9 @@ function ScrollManager() {
 function RevealObserver() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const els = document.querySelectorAll('[data-reveal]:not(.is-in)')
+    const pending = () => document.querySelectorAll('[data-reveal]:not(.is-in)')
     if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-in'))
+      pending().forEach((el) => el.classList.add('is-in'))
       return
     }
     const io = new IntersectionObserver(
@@ -35,8 +35,14 @@ function RevealObserver() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
+    pending().forEach((el) => io.observe(el))
+    // Elements rendered later (conditional sections, hot reloads) would otherwise stay hidden.
+    const mo = new MutationObserver(() => pending().forEach((el) => io.observe(el)))
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      io.disconnect()
+    }
   }, [pathname])
   return null
 }

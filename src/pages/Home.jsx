@@ -9,6 +9,7 @@ import {
   BATCH,
   COMPARISON,
   FAQS,
+  HERO_PHOTO,
   MENTORS,
   OFFERINGS,
   PILLARS,
@@ -24,39 +25,92 @@ import {
 
 // Hero
 
+function BatchStrip() {
+  const parts = [BATCH.status, BATCH.startDate && `Starts ${BATCH.startDate}`, BATCH.seats && `${BATCH.seats} seats`]
+  return (
+    <p className="batch-strip">
+      <span className="batch-dot" aria-hidden="true" />
+      <strong>{BATCH.name}</strong>
+      {parts.filter(Boolean).map((p) => (
+        <span key={p} className="batch-part">
+          {p}
+        </span>
+      ))}
+    </p>
+  )
+}
+
 function Hero() {
   const [a, b] = MENTORS
   return (
-    <section className="hero3" id="top">
-      <div className="wrap">
-        <div className="mentor-trio hero3-trio" id="mentors">
-          <MentorCard mentor={a} side="left" eager />
-          <div className="lens">
-            <svg className="lens-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M9 0 H91 Q101 50 91 100 H9 Q-1 50 9 0 Z" />
-            </svg>
-            <div className="lens-content hero3-content">
-              <LogoMark size={40} className="lens-mark" />
-              <h1 className="lens-title hero3-title">
-                Become an <em>independent</em> investor.
-              </h1>
-              <p className="lens-text hero3-text">
-                The membership where we build a real portfolio from scratch, in front of you.
-              </p>
-              <div className="hero3-actions">
-                <Link to="/join" className="btn-join btn-join-lg btn-join-action">
-                  <span className="btn-join-label">Join the batch</span>
-                  <span className="btn-join-cap" aria-hidden="true">
-                    <Arrow />
-                  </span>
-                </Link>
-                <a href="#offering" className="btn-line-light">
-                  See what&rsquo;s inside
-                </a>
-              </div>
-            </div>
+    <section className="hero2" id="top">
+      <div className="hero2-glow" aria-hidden="true" />
+      <div className="wrap hero2-grid">
+        <div className="hero2-copy">
+          <BatchStrip />
+          <h1 className="hero2-title">
+            Become an <em>independent</em> investor.
+          </h1>
+          <p className="hero2-sub">
+            The membership where we build a real portfolio from scratch, in front of you. Every idea, every thesis and
+            every rupee of allocation, explained while it happens.
+          </p>
+          <div className="hero2-actions">
+            <Link to="/join" className="btn-join btn-join-lg btn-join-action">
+              <span className="btn-join-label">Join the batch</span>
+              <span className="btn-join-cap" aria-hidden="true">
+                <Arrow />
+              </span>
+            </Link>
+            <a href="#offering" className="link-arrow">
+              See what&rsquo;s inside <Arrow />
+            </a>
           </div>
-          <MentorCard mentor={b} side="right" eager />
+          <div className="hero2-mentors">
+            <span className="hero2-avatars" aria-hidden="true">
+              <img src={a.photo} alt="" />
+              <img src={b.photo} alt="" />
+            </span>
+            <p>
+              Learn with <strong>{a.fullName}</strong> and <strong>{b.fullName}</strong>
+              <span>
+                {a.short} &middot; {b.short}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div className="hero2-visual">
+          <div className="hero2-photo">
+            <img
+              src={HERO_PHOTO}
+              alt={`${a.fullName} and ${b.fullName}, co-founders of INVESCOM`}
+              fetchPriority="high"
+            />
+          </div>
+          <div className="float-card float-portfolio" aria-hidden="true">
+            <p className="float-head">
+              <span>Model portfolio</span>
+              <span className="float-tag">Built live</span>
+            </p>
+            <ul>
+              {STOCKS.map((s) => (
+                <li key={s.name}>
+                  <span className="float-name">{s.name.split(' ')[0]}</span>
+                  <span className="float-bar">
+                    <span style={{ width: `${s.weight * 3.6}%` }} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="float-card float-live" aria-hidden="true">
+            <span className="live-dot" />
+            <span>
+              <strong>Weekly live Q&amp;A</strong>
+              <span>With {a.name} and {b.name}</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
@@ -80,16 +134,11 @@ function Proof() {
 
 // Mentors
 
-function MentorCard({ mentor, side, eager = false }) {
+function MentorCard({ mentor, side }) {
   return (
-    <article className={`mentor mentor-${side}`}>
+    <article className={`mentor mentor-${side}`} data-reveal>
       <div className="mentor-photo">
-        <img
-          src={mentor.photo}
-          alt={`${mentor.fullName}, ${mentor.role} of INVESCOM`}
-          loading={eager ? 'eager' : 'lazy'}
-          fetchPriority={eager ? 'high' : undefined}
-        />
+        <img src={mentor.photo} alt={`${mentor.fullName}, ${mentor.role} of INVESCOM`} loading="lazy" />
       </div>
       <div className="mentor-body">
         <p className="mentor-role">{mentor.role}</p>
@@ -108,6 +157,42 @@ function MentorCard({ mentor, side, eager = false }) {
         </dl>
       </div>
     </article>
+  )
+}
+
+function Mentors() {
+  const [a, b] = MENTORS
+  return (
+    <section className="section mentors-section" id="mentors">
+      <div className="wrap">
+        <header className="section-head" data-reveal>
+          <p className="kicker">Who you&rsquo;ll be working with</p>
+          <h2 className="section-title">
+            Two investors. <em>One portfolio,</em> built with you.
+          </h2>
+        </header>
+
+        <div className="mentor-trio">
+          <MentorCard mentor={a} side="left" />
+          <div className="lens" data-reveal>
+            <svg className="lens-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M9 0 H91 Q101 50 91 100 H9 Q-1 50 9 0 Z" />
+            </svg>
+            <div className="lens-content">
+              <LogoMark size={40} className="lens-mark" />
+              <p className="lens-title">
+                Learn by <em>doing.</em>
+              </p>
+              <p className="lens-text">The only membership where we build a portfolio from scratch.</p>
+              <a href="#approach" className="link-arrow link-light">
+                The method <Arrow />
+              </a>
+            </div>
+          </div>
+          <MentorCard mentor={b} side="right" />
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -687,6 +772,7 @@ export default function Home() {
     <>
       <Hero />
       <Proof />
+      <Mentors />
       <Pillars />
       <Approach />
       <TrackRecord />

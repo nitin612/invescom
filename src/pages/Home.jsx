@@ -82,6 +82,7 @@ function InstructorCard({ mentor, priority }) {
   return (
     <div
       className={`flip ${flipped ? 'is-flipped' : ''}`}
+      style={{ '--photo': `url(${mentor.photo})` }}
       tabIndex={0}
       aria-label={`${mentor.fullName}. Press Enter to read more.`}
       onClick={toggle}

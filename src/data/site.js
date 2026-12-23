@@ -25,12 +25,35 @@ export const BATCH = {
   seats: '',
 }
 
-// Checked on the YouTube channel on 20 December 2026. Update as the channel grows.
+// The numbers strip under the hero. Update as the channels grow.
 export const STATS = [
-  { value: '8,000+', label: 'YouTube subscribers' },
-  { value: '160+', label: 'Research videos published' },
-  { value: 'Oxford', label: 'MBA, University of Oxford' },
-  { value: 'IIM', label: 'IIM Indore alumnus' },
+  { value: '8,000+', label: 'Subscribers on YouTube' },
+  { value: '20,000+', label: 'Followers on Twitter' },
+  { value: '4 Lakh+', label: 'Views' },
+]
+
+// The three offerings under the numbers strip. Only an offering with an `href` is a link;
+// the others show their `status` until they have a page of their own.
+export const PROGRAMS = [
+  {
+    key: 'membership',
+    title: 'Membership',
+    text: 'A year inside INVESCOM: a model portfolio built in front of you, a live course, a daily dashboard and weekly Q&A.',
+    href: '#membership',
+    cta: 'See the membership',
+  },
+  {
+    key: 'workshop',
+    title: 'Workshop',
+    text: 'Focused, hands-on sessions on reading a business, its numbers and its management.',
+    status: 'Coming soon',
+  },
+  {
+    key: 'corporate',
+    title: 'Corporate Learning',
+    text: 'Investing and financial literacy programmes for teams, run with your organisation.',
+    status: 'Coming soon',
+  },
 ]
 
 // Optional images for the three pillars: put a file in public/images and set image: '/images/learn.webp'.
@@ -72,15 +95,17 @@ export const REVIEWS = []
 export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
 
 export const NAV_LINKS = [
-  { id: 'mentors', label: "Who You'll Work With" },
-  { id: 'approach', label: 'Learn By Doing' },
-  { id: 'track-record', label: 'Track Record' },
-  { id: 'offering', label: 'Offering' },
+  { id: 'instructors', label: 'Instructors' },
+  { id: 'offerings', label: 'Offerings' },
+  { id: 'membership', label: 'Membership' },
+  { id: 'approach', label: 'Model Portfolio' },
   { id: 'faqs', label: 'FAQs' },
 ]
 
 // Photos are cropped from the YouTube banner for now. Replace with proper portraits when available.
 // Add an `experience` line to each mentor once it is confirmed; the card shows it when present.
+// `bio` is the short write-up on the back of the hero card. These are drafts: replace them with your own words.
+// `links`: an empty value hides that icon on the card.
 export const MENTORS = [
   {
     slug: 'mayank',
@@ -90,6 +115,8 @@ export const MENTORS = [
     credential: 'MBA, University of Oxford',
     short: 'Oxford MBA',
     photo: mayankPhoto,
+    bio: 'Mayank studied for his MBA at the University of Oxford. At INVESCOM he leads the research, and explains every idea in the model portfolio as it is built.',
+    links: { youtube: YOUTUBE_URL, twitter: '', linkedin: '' },
   },
   {
     slug: 'vinayak',
@@ -99,6 +126,8 @@ export const MENTORS = [
     credential: 'IIM Indore',
     short: 'IIM Indore',
     photo: vinayakPhoto,
+    bio: 'Vinayak is an IIM Indore alumnus. He walks members through how the money is sized and allocated, and answers questions in the weekly live session.',
+    links: { youtube: YOUTUBE_URL, twitter: '', linkedin: '' },
   },
 ]
 

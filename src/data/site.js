@@ -27,9 +27,9 @@ export const BATCH = {
 
 // The numbers strip under the hero. Update as the channels grow.
 export const STATS = [
-  { value: '8,000+', label: 'Subscribers on YouTube' },
-  { value: '20,000+', label: 'Followers on Twitter' },
   { value: '4 Lakh+', label: 'Views' },
+  { value: '20,000+', label: 'Followers on Twitter' },
+  { value: '8,000+', label: 'Subscribers on YouTube' },
 ]
 
 // The three offerings under the numbers strip. Only an offering with an `href` is a link;
@@ -38,7 +38,7 @@ export const PROGRAMS = [
   {
     key: 'membership',
     title: 'Membership',
-    text: 'A year inside INVESCOM: a model portfolio built in front of you, a live course, a daily dashboard and weekly Q&A.',
+    text: 'A year inside INVESCOM: a model portfolio built in front of you, a live course for learners enrolled by 15th January, a daily dashboard and bi-weekly Q&A.',
     href: '#membership',
     cta: 'See the membership',
   },
@@ -61,7 +61,7 @@ export const PROGRAMS = [
 export const PILLARS = [
   {
     title: 'Learn',
-    text: 'A live course in your first month on reading a business, its numbers and its management.',
+    text: 'A live course in your first month for learners enrolled by 15th January on reading a business, its numbers and its management.',
     image: '',
   },
   {
@@ -82,10 +82,10 @@ export const COMPARISON = [
   { feature: 'A real portfolio built from scratch, in front of you', free: false, member: true },
   { feature: 'Thesis and updates for every position', free: false, member: true },
   { feature: 'Position sizing and allocation explained', free: false, member: true },
-  { feature: 'Live course through your first month', free: false, member: true },
-  { feature: 'Exclusive daily dashboard', free: false, member: true },
-  { feature: 'Weekly live Q&A with Mayank and Vinayak', free: false, member: true },
-  { feature: 'Price', free: 'Free', member: '₹9,999 first year' },
+  { feature: 'Live course for learners enrolled by 15th January', free: false, member: true },
+  { feature: 'Listen to the market with the daily dashboard', free: false, member: true },
+  { feature: 'Bi-weekly live Q&A with Mayank and Vinayak', free: false, member: true },
+  { feature: 'Price', free: 'Free', member: '₹9,999 until 15th Jan (₹15,000 onwards)' },
 ]
 
 // Real comments from members or viewers only, with their permission. The section stays hidden while this is empty.
@@ -112,10 +112,10 @@ export const MENTORS = [
     name: 'Mayank',
     fullName: 'Mayank Kapur',
     role: 'Co-founder',
-    credential: 'MBA, University of Oxford',
-    short: 'Oxford MBA',
+    credential: 'MBA Offer Holder, Oxford & MIT',
+    short: 'Oxford & MIT Offer',
     photo: mayankPhoto,
-    bio: 'Mayank studied for his MBA at the University of Oxford. At INVESCOM he leads the research, and explains every idea in the model portfolio as it is built.',
+    bio: 'Mayank holds MBA offers from two of the world’s top universities: Oxford and MIT. He started investing in 2020 and built a following of over 17.5K on Twitter. He also oversees his family’s metal casting business, bringing on-ground Indian manufacturing insights alongside deeply researched companies—plus perspectives from a top-ranked MBA when he joins one this year.',
     links: { youtube: YOUTUBE_URL, twitter: '', linkedin: '' },
   },
   {
@@ -126,7 +126,7 @@ export const MENTORS = [
     credential: 'IIM Indore',
     short: 'IIM Indore',
     photo: vinayakPhoto,
-    bio: 'Vinayak is an IIM Indore alumnus. He walks members through how the money is sized and allocated, and answers questions in the weekly live session.',
+    bio: 'Vinayak is pursuing his MBA at IIM Indore, where he was one of only two students selected for the Goldman Sachs Global Investing Internship. In the markets since high school, he excels at breaking down complex topics into easily understandable insights. With 5,000+ listed companies in India, chances are he has already read through all the good ones—check out his deep dives on Twitter.',
     links: { youtube: YOUTUBE_URL, twitter: '', linkedin: '' },
   },
 ]
@@ -159,23 +159,52 @@ export const APPROACH_STEPS = [
   },
 ]
 
+// Illustrated themes used in The Novel Approach section.
+export const APPROACH_STOCKS = [
+  {
+    name: 'Specialised Aerospace Metal Casting Company',
+    note: 'Precision investment castings for specialised aerospace, industrial and export customers.',
+    weight: 24,
+  },
+  {
+    name: 'One-of-a-Kind Pharma Company',
+    note: 'Differentiated pharmaceutical business with a strong global footprint.',
+    weight: 22,
+  },
+  {
+    name: 'World’s Largest Electrical Equipment Supplier',
+    note: 'Critical high-voltage equipment tied to the global power transmission build-out.',
+    weight: 20,
+  },
+  {
+    name: 'EMS Player with the Best-Executing Management',
+    note: 'Electronics manufacturing services driven by strong execution and operational discipline.',
+    weight: 18,
+  },
+  {
+    name: 'Undervalued Business Pivoting to Data Centres',
+    note: 'Re-rating opportunity as the business expands into data centre infrastructure.',
+    weight: 16,
+  },
+]
+
 export const STOCKS = [
   {
     name: 'Investment & Precision Castings',
     sector: 'Engineering',
-    note: 'Precision investment castings for automotive, industrial and export customers.',
+    note: 'Precision investment castings for aerospace, automotive, industrial and export customers.',
     weight: 24,
   },
   {
-    name: 'Marksans Pharma',
-    sector: 'Pharmaceuticals',
-    note: 'Generic and OTC formulations with a large export business.',
+    name: 'Standard Electricals',
+    sector: 'Electricals',
+    note: 'Electrical products with exposure to power and infrastructure demand.',
     weight: 22,
   },
   {
     name: 'Yash Highvoltage',
     sector: 'Electrical equipment',
-    note: 'Transformer bushings, tied to the power transmission build out.',
+    note: 'Transformer bushings, tied to the power transmission build-out.',
     weight: 20,
   },
   {
@@ -185,10 +214,16 @@ export const STOCKS = [
     weight: 18,
   },
   {
-    name: 'Standard Electricals',
-    sector: 'Electricals',
-    note: 'Electrical products with exposure to infrastructure demand.',
+    name: 'Sharda Motors',
+    sector: 'Automotive components',
+    note: 'Exhaust systems, suspension and lightweighting components for Indian OEMs.',
     weight: 16,
+  },
+  {
+    name: 'Raymond',
+    sector: 'Engineering & Real Estate',
+    note: 'Diversified business spanning engineering, real estate and consumer brands.',
+    weight: 14,
   },
 ]
 
@@ -198,23 +233,27 @@ export const OFFERINGS = [
     text: 'Built from scratch at the start of your batch, with every entry and position size explained.',
   },
   {
-    title: 'Live course for learners',
-    text: 'Live classes through your first month, covering how to read a business and its numbers.',
+    title: 'Live course for learners enrolled by 15th January',
+    text: 'Live classes through your first month for learners enrolled by 15th January, covering how to read a business and its numbers.',
   },
   {
-    title: 'Exclusive daily dashboard',
+    title: 'Learn mental models to find multibaggers',
+    text: 'Practical mental models to evaluate business quality, competitive moats and long-term compounding.',
+  },
+  {
+    title: 'Listen to the market with the daily dashboard',
     text: 'A daily read on the market so you can listen to it closely, without the noise.',
   },
   {
-    title: 'Weekly Q&A session with us',
-    text: 'Bring your questions every week. We walk through the portfolio and what has changed.',
+    title: 'Bi-weekly Q&A session with us',
+    text: 'Bring your questions every two weeks. We walk through the portfolio and what has changed.',
   },
 ]
 
 export const FAQS = [
   {
     q: 'Is INVESCOM a stock market course?',
-    a: 'Not in the usual sense. There is a live course in your first month, but the heart of the membership is a real portfolio that we build and run in front of you, with every decision explained.',
+    a: 'Not in the usual sense. For learners enrolled by 15th January, there is a live course in your first month, while the heart of the membership is a real portfolio that we build and run in front of you, with every decision explained.',
   },
   {
     q: 'Who is INVESCOM for?',
@@ -226,7 +265,7 @@ export const FAQS = [
   },
   {
     q: 'How much does the membership cost?',
-    a: 'The introductory fee is ₹9,999 for the first year. From the second year onwards the membership renews at ₹15,000 per year.',
+    a: 'The introductory fee is ₹9,999 until 15th January. From 15th January onwards, the price is ₹15,000, and renewals from the second year onwards are ₹15,000 per year.',
   },
   {
     q: 'Do you give buy or sell tips?',
@@ -238,11 +277,11 @@ export const FAQS = [
   },
   {
     q: 'I am a complete beginner. Will I keep up?',
-    a: 'Yes. The live course in your first month covers the foundations before the portfolio work gets going.',
+    a: 'Yes. For learners enrolled by 15th January, the live course in your first month covers the foundations before the portfolio work gets going.',
   },
   {
-    q: 'What happens in the weekly session?',
-    a: 'We review developments in the portfolio companies, discuss ideas under research and answer your questions live.',
+    q: 'What happens in the bi-weekly session?',
+    a: 'Every two weeks, we review developments in the portfolio companies, discuss ideas under research and answer your questions live.',
   },
   {
     q: 'Where can I see your work before joining?',

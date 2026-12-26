@@ -33,8 +33,8 @@ export default function Footer() {
           </p>
           <div className="footer-call-side">
             <p>
-              The next batch is open. {formatINR(PRICE.intro)} for your first year, then {formatINR(PRICE.renewal)} a
-              year.
+              The next batch is open. {formatINR(PRICE.intro)} until 15th January, then {formatINR(PRICE.renewal)} from
+              15th January onwards.
             </p>
             <Link to="/join" className="btn-join btn-join-light btn-join-lg">
               <span className="btn-join-label">Join the batch</span>

@@ -91,7 +91,7 @@ ${rows([
 <h2 style="margin:0 0 10px;font-family:${SERIF};font-weight:normal;font-size:21px;color:${C.ink};">What happens next</h2>
 <ol style="margin:0 0 20px;padding-left:20px;">
   <li style="margin-bottom:8px;">Within 24 hours we will reach out on email and on WhatsApp at +91 ${esc(c.phone)} with your onboarding details.</li>
-  <li style="margin-bottom:8px;">The live course runs through your first month. You will get the schedule before it begins.</li>
+  <li style="margin-bottom:8px;">For learners enrolled by 15th January, the live course runs through your first month. You will get the schedule before it begins.</li>
   <li style="margin-bottom:8px;">When the batch starts, you watch the model portfolio being built from scratch, with every thesis shared.</li>
 </ol>
 ${button(config.appUrl, 'Visit INVESCOM')}

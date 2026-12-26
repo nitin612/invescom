@@ -328,11 +328,11 @@ export default function Join() {
             </ul>
             <dl className="summary-lines">
               <div>
-                <dt>First year, introductory</dt>
+                <dt>Until 15th January</dt>
                 <dd className="num">{formatINR(PRICE.intro)}</dd>
               </div>
               <div>
-                <dt>From the 2nd year</dt>
+                <dt>From 15th January &amp; renewals</dt>
                 <dd className="num">{formatINR(PRICE.renewal)} / year</dd>
               </div>
             </dl>

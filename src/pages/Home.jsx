@@ -4,12 +4,12 @@ import Arrow from '../components/Arrow'
 import QuestionForm from '../components/QuestionForm'
 import ThesisPreview from '../sections/ThesisPreview'
 import {
+  APPROACH_STOCKS,
   APPROACH_STEPS,
   BATCH,
   FAQS,
   MENTORS,
   OFFERINGS,
-  PILLARS,
   PRICE,
   PROGRAMS,
   REVIEWS,
@@ -147,14 +147,15 @@ function Hero() {
           <h1 className="hero3-title">
             Become an{' '}
             <span className="hero3-mark">
-              <em>independent</em>
+              <em>Independent</em>
               <Scribble />
             </span>{' '}
-            allocator.
+            Allocator.
           </h1>
           <p className="hero3-sub">
-            The membership where we build a real portfolio from scratch, in front of you. Every idea, every thesis and
-            every rupee of allocation, explained while it happens.
+            The only place where we don&rsquo;t just teach&mdash;we build a real portfolio from scratch in front of you.
+            The returns will be real, just like your learnings. As you improve, you&rsquo;ll get to apply to be part of
+            an exclusive group. Every idea, every thesis and every rupee of allocation, explained while it happens.
           </p>
           <div className="hero3-actions">
             <Link to="/join" className="btn-join btn-join-lg btn-join-action">
@@ -262,15 +263,25 @@ const Check = () => (
   </svg>
 )
 
+const PLAN_FEATURES = [
+  'Model Portfolio built from scratch',
+  'Live course for learners enrolled by 15th January',
+  'Learn mental models to find multibaggers',
+  'Listen to the market with the daily dashboard',
+  'Bi-weekly Q&A session with us',
+  'General thesis & quizzes to screen for an exclusive investing group',
+]
+
 const KEY_POINTS = [
   ...OFFERINGS,
   {
-    title: 'Thesis and updates for every position',
-    text: 'Each idea comes with the reasoning behind it, what we expect from it, and an update whenever the business changes.',
+    title: 'General thesis, updates & allocation',
+    text: 'Every idea comes with its reasoning, business updates and position sizing explained—plus general theses and quizzes to screen members for our exclusive group.',
   },
   {
-    title: 'Allocation, explained',
-    text: 'See how much money goes where and why, the part of investing most courses never teach.',
+    title: 'Exclusive investing community',
+    featured: true,
+    text: 'INVESCOM’s vision is to build an exclusive investing community filled with passionate learners where we can discuss ideas, share sectoral insights and grow together. We will keep quizzing you along the way—and if you put in the work, you’ll earn your place in an exclusive group.',
   },
 ]
 
@@ -295,16 +306,16 @@ function Membership() {
             <div className="plan-price">
               <span className="plan-was num">{formatINR(PRICE.renewal)}</span>
               <span className="plan-now num">{formatINR(PRICE.intro)}</span>
-              <span className="plan-per">first year</span>
+              <span className="plan-per">until 15th January</span>
             </div>
             <p className="plan-terms">
-              Introductory price. {formatINR(PRICE.renewal)} per year from your 2nd year.
+              Introductory price until 15th January. {formatINR(PRICE.renewal)} from 15th January onwards (and per year on renewal).
               {PRICE.taxNote && ` ${PRICE.taxNote}.`}
             </p>
             <ul className="plan-list">
-              {KEY_POINTS.slice(0, 5).map((o) => (
-                <li key={o.title}>
-                  <Check /> {o.title}
+              {PLAN_FEATURES.map((item) => (
+                <li key={item}>
+                  <Check /> <span>{item}</span>
                 </li>
               ))}
             </ul>
@@ -321,7 +332,7 @@ function Membership() {
             <p className="points-caption">What you get as a member</p>
             <ol className="points-grid">
               {KEY_POINTS.map((k, i) => (
-                <li key={k.title}>
+                <li key={k.title} className={k.featured ? 'points-featured' : undefined}>
                   <span className="points-n num">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{k.title}</h3>
                   <p>{k.text}</p>
@@ -337,7 +348,7 @@ function Membership() {
 
 // The novel approach
 
-const EQUAL = 100 / STOCKS.length
+const EQUAL = 100 / APPROACH_STOCKS.length
 
 function FundVisual({ step }) {
   const pooled = step >= 1
@@ -359,7 +370,7 @@ function FundVisual({ step }) {
       </div>
 
       <ol className={`fund-rows ${built ? 'is-built' : ''}`}>
-        {STOCKS.map((s, i) => {
+        {APPROACH_STOCKS.map((s, i) => {
           const w = sized ? s.weight : EQUAL
           return (
             <li key={s.name} style={{ '--i': i }}>
@@ -429,52 +440,6 @@ function Approach() {
               </li>
             ))}
           </ol>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// What is INVESCOM
-
-const PILLAR_ICONS = {
-  Learn: 'M4 6.5c3-1.6 5.6-1.6 8 0v11c-2.4-1.6-5-1.6-8 0Zm8 0c2.4-1.6 5-1.6 8 0v11c-3-1.6-5.6-1.6-8 0',
-  Track: 'M4 18h16M6 15l4-4 3 3 5-6M15 8h3v3',
-  Allocate: 'M12 4v8l6.5 4.2M12 4a8 8 0 1 0 6.5 12.2',
-}
-
-function Pillars() {
-  return (
-    <section className="section pillars-section" id="about">
-      <div className="wrap">
-        <div className="pillars-head" data-reveal>
-          <div>
-            <p className="kicker">What is INVESCOM?</p>
-            <h2 className="section-title">
-              Not tips. Not theory. <em>A portfolio,</em> built with you.
-            </h2>
-          </div>
-          <p className="pillars-quote">
-            One insight can change your life. <em>Our aim is to deliver that insight.</em>
-          </p>
-        </div>
-        <div className="pillars-grid">
-          {PILLARS.map((p, i) => (
-            <article key={p.title} className="pillar" data-reveal style={{ '--i': i }}>
-              <div className={`pillar-media ${p.image ? 'has-image' : ''}`}>
-                {p.image ? (
-                  <img src={p.image} alt="" loading="lazy" />
-                ) : (
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d={PILLAR_ICONS[p.title]} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-                <span className="pillar-n num">{String(i + 1).padStart(2, '0')}</span>
-              </div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>
@@ -607,150 +572,6 @@ function Videos() {
   )
 }
 
-// Inside the membership
-
-function MockWindow({ title, children, note = 'Illustration' }) {
-  return (
-    <div className="mock" aria-hidden="true">
-      <div className="mock-bar">
-        <span className="mock-dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="mock-title">{title}</span>
-        <span className="mock-note">{note}</span>
-      </div>
-      <div className="mock-body">{children}</div>
-    </div>
-  )
-}
-
-function Inside() {
-  const [a, b] = MENTORS
-  return (
-    <section className="section inside-section" id="offering">
-      <div className="inside-glow" aria-hidden="true" />
-      <div className="wrap">
-        <header className="inside-head" data-reveal>
-          <p className="kicker kicker-light">Inside the membership</p>
-          <h2 className="section-title section-title-light">
-            Four things you get <em>as a member.</em>
-          </h2>
-        </header>
-
-        <div className="inside-grid">
-          <article className="inside-card inside-wide" data-reveal>
-            <div className="inside-text">
-              <span className="inside-n num">01</span>
-              <h3>{OFFERINGS[0].title}</h3>
-              <p>{OFFERINGS[0].text}</p>
-            </div>
-            <MockWindow title="Model portfolio">
-              <table className="mock-table">
-                <tbody>
-                  {STOCKS.map((s) => (
-                    <tr key={s.name}>
-                      <td>{s.name}</td>
-                      <td className="mock-sector">{s.sector}</td>
-                      <td className="mock-weight">
-                        <span className="mock-meter">
-                          <span style={{ width: `${s.weight * 3.4}%` }} />
-                        </span>
-                      </td>
-                      <td>
-                        <span className="mock-chip">Thesis</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </MockWindow>
-          </article>
-
-          <article className="inside-card" data-reveal>
-            <div className="inside-text">
-              <span className="inside-n num">02</span>
-              <h3>{OFFERINGS[1].title}</h3>
-              <p>{OFFERINGS[1].text}</p>
-            </div>
-            <MockWindow title="Live class">
-              <div className="mock-call">
-                <div className="mock-slide">
-                  <span className="mock-live">Live</span>
-                  <p>How to read a business</p>
-                  <span className="mock-lines">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </div>
-                <div className="mock-people">
-                  <img src={a.photo} alt="" />
-                  <img src={b.photo} alt="" />
-                </div>
-              </div>
-            </MockWindow>
-          </article>
-
-          <article className="inside-card" data-reveal>
-            <div className="inside-text">
-              <span className="inside-n num">03</span>
-              <h3>{OFFERINGS[2].title}</h3>
-              <p>{OFFERINGS[2].text}</p>
-            </div>
-            <MockWindow title="Daily dashboard">
-              <div className="mock-dash">
-                <div className="mock-tile mock-tile-chart">
-                  <span>Market read</span>
-                  <svg viewBox="0 0 120 40" preserveAspectRatio="none">
-                    <path d="M0 30 L15 26 L28 31 L42 20 L56 23 L70 14 L84 18 L98 9 L120 6" fill="none" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </div>
-                <div className="mock-tile">
-                  <span>Sectors to watch</span>
-                  <span className="mock-bars">
-                    <i style={{ height: '70%' }} />
-                    <i style={{ height: '45%' }} />
-                    <i style={{ height: '85%' }} />
-                    <i style={{ height: '30%' }} />
-                    <i style={{ height: '60%' }} />
-                  </span>
-                </div>
-                <div className="mock-tile mock-tile-wide">
-                  <span>Results this week</span>
-                  <span className="mock-lines">
-                    <i />
-                    <i />
-                  </span>
-                </div>
-              </div>
-            </MockWindow>
-          </article>
-
-          <article className="inside-card inside-wide" data-reveal>
-            <div className="inside-text">
-              <span className="inside-n num">04</span>
-              <h3>{OFFERINGS[3].title}</h3>
-              <p>{OFFERINGS[3].text}</p>
-            </div>
-            <MockWindow title="Weekly Q&A">
-              <div className="mock-chat">
-                <p className="mock-q">Why is this position smaller than the others?</p>
-                <div className="mock-a">
-                  <img src={a.photo} alt="" />
-                  <p>Our conviction is lower until the next two quarters confirm the margins, so we started small.</p>
-                </div>
-                <p className="mock-q">What would make you add to it?</p>
-              </div>
-            </MockWindow>
-          </article>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 // Reviews: only real comments, so the section is left out until there are some.
 
 function Reviews() {
@@ -826,10 +647,8 @@ export default function Home() {
       <Offerings />
       <Membership />
       <Approach />
-      <Pillars />
       <TrackRecord />
       <ThesisPreview />
-      <Inside />
       <Reviews />
       <Videos />
       <Faqs />

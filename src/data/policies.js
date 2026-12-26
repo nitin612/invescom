@@ -24,9 +24,9 @@ export const POLICIES = {
           {
             list: [
               'Access to the model portfolio, built from scratch at the start of your batch, with the reasoning shared.',
-              'A live course for learners during your first month.',
+              'A live course during your first month for learners enrolled by 15th January.',
               'The members only daily dashboard.',
-              'A weekly live Q&A session.',
+              'A bi-weekly live Q&A session.',
             ],
           },
           'Schedules and formats may change over time. If something you paid for is permanently withdrawn, we will tell you and offer a fair alternative or a pro rata refund.',
@@ -42,7 +42,7 @@ export const POLICIES = {
       {
         heading: 'Fees and renewal',
         body: [
-          `The introductory fee is ${formatINR(PRICE.intro)} for the first year. From the second year the membership renews at ${formatINR(PRICE.renewal)} per year. We will remind you before any renewal, and you can choose not to renew.`,
+          `The introductory fee is ${formatINR(PRICE.intro)} until 15th January, and ${formatINR(PRICE.renewal)} from 15th January onwards. From the second year the membership renews at ${formatINR(PRICE.renewal)} per year. We will remind you before any renewal, and you can choose not to renew.`,
           'Prices are in Indian rupees. Payments are processed by our payment partner; we never see or store your card, UPI or bank details.',
         ],
       },
@@ -178,7 +178,7 @@ export const POLICIES = {
         heading: 'When you get access',
         body: [
           'You get an email confirming your payment immediately. Within 24 hours of payment we reach out by email and WhatsApp with your onboarding details.',
-          'The live course runs through your first month, and the model portfolio is built when your batch starts. We share the dates before you join and again during onboarding.',
+          'For learners enrolled by 15th January, the live course runs through your first month, and the model portfolio is built when your batch starts. We share the dates before you join and again during onboarding.',
         ],
       },
       {
